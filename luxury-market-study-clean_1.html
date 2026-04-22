@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Middle East Luxury Market｜英文學習筆記</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Noto+Serif+TC:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #b5903a;
+    --gold-light: #e8d49a;
+    --gold-pale: #fdf7e8;
+    --ink: #1c1a15;
+    --ink-mid: #4a4538;
+    --ink-soft: #7a7060;
+    --cream: #faf8f3;
+    --white: #ffffff;
+    --border: #e2d9c5;
+    --accent-blue: #2d5986;
+    --accent-red: #c0392b;
+    --accent-green: #2e7d52;
+    --shadow: 0 2px 12px rgba(28,26,21,0.08);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', 'Noto Serif TC', serif;
+    background: var(--cream);
+    color: var(--ink);
+    line-height: 1.75;
+  }
+
+  header {
+    background: var(--ink);
+    color: var(--gold-light);
+    padding: 2.5rem 2rem 2rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      45deg, transparent, transparent 28px,
+      rgba(181,144,58,0.04) 28px, rgba(181,144,58,0.04) 29px
+    );
+  }
+  .header-label {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.6rem;
+  }
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.6rem, 4vw, 2.4rem);
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.2;
+  }
+  header p { margin-top: 0.5rem; font-size: 0.9rem; color: var(--gold-light); opacity: 0.8; }
+
+  .container { max-width: 860px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: var(--ink);
+    border-left: 3px solid var(--gold);
+    padding-left: 0.75rem;
+    margin: 2.5rem 0 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .chapter {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.4rem 1.6rem;
+    margin-bottom: 1rem;
+    box-shadow: var(--shadow);
+  }
+  .chapter-label {
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+  }
+  .chapter h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    color: var(--ink);
+    margin-bottom: 0.7rem;
+  }
+  .chapter p { font-size: 0.92rem; color: var(--ink-mid); line-height: 1.8; }
+
+  .kw-gold  { color: var(--gold); font-weight: 600; }
+  .kw-blue  { color: var(--accent-blue); font-weight: 600; }
+  .kw-green { color: var(--accent-green); font-weight: 600; }
+  .kw-red   { color: var(--accent-red); font-weight: 600; }
+
+  .vocab-grid { display: grid; gap: 0.65rem; }
+  .vocab-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 1rem 1.2rem;
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 0.5rem 1rem;
+    align-items: start;
+    box-shadow: var(--shadow);
+  }
+  .vocab-card:hover { border-color: var(--gold-light); }
+  .vocab-word {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .vocab-pos {
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: var(--ink-soft);
+    background: var(--gold-pale);
+    border: 1px solid var(--gold-light);
+    display: inline-block;
+    padding: 0.1rem 0.45rem;
+    border-radius: 4px;
+    margin-top: 0.25rem;
+  }
+  .vocab-en  { font-size: 0.88rem; color: var(--ink-mid); grid-column: 2; }
+  .vocab-zh  { font-size: 0.82rem; color: var(--gold); font-family: 'Noto Serif TC', serif; grid-column: 2; margin-top: 0.15rem; }
+  .vocab-left { grid-column: 1; grid-row: 1 / 3; display: flex; flex-direction: column; gap: 0.3rem; }
+
+  .sentence-block {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    overflow: hidden;
+    margin-bottom: 0.7rem;
+    box-shadow: var(--shadow);
+  }
+  .sentence-en {
+    padding: 1rem 1.2rem;
+    font-size: 0.93rem;
+    color: var(--ink);
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    user-select: none;
+  }
+  .sentence-en:hover { background: var(--gold-pale); }
+  .toggle-icon {
+    flex-shrink: 0;
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: var(--gold-pale);
+    border: 1px solid var(--gold-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    color: var(--gold);
+    transition: transform 0.25s, background 0.2s;
+  }
+  .sentence-block.open .toggle-icon {
+    transform: rotate(180deg);
+    background: var(--gold);
+    color: var(--white);
+    border-color: var(--gold);
+  }
+  .sentence-zh {
+    display: none;
+    padding: 0.75rem 1.2rem 1rem;
+    font-family: 'Noto Serif TC', serif;
+    font-size: 0.88rem;
+    color: var(--accent-blue);
+    background: #f0f5fa;
+    border-top: 1px solid var(--border);
+    line-height: 1.75;
+  }
+  .sentence-block.open .sentence-zh { display: block; }
+  .hint { font-size: 0.75rem; color: var(--ink-soft); margin-bottom: 0.9rem; }
+
+  .phrase-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 0.8rem; }
+  .phrase-card { background: var(--white); border: 1px solid var(--border); border-radius: 9px; padding: 1rem 1.1rem; box-shadow: var(--shadow); }
+
+  .quiz-section {
+    background: var(--ink);
+    border-radius: 12px;
+    padding: 1.8rem 2rem;
+    margin-top: 2.5rem;
+    color: var(--gold-light);
+  }
+  .quiz-section .section-title { color: var(--white); border-color: var(--gold); }
+  .quiz-q {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(181,144,58,0.25);
+    border-radius: 8px;
+    padding: 1rem 1.2rem;
+    margin-bottom: 1rem;
+  }
+  .quiz-q p { font-size: 0.92rem; margin-bottom: 0.8rem; color: var(--white); }
+  .quiz-options { display: flex; flex-direction: column; gap: 0.45rem; }
+  .quiz-option {
+    background: transparent;
+    border: 1px solid rgba(181,144,58,0.3);
+    border-radius: 6px;
+    padding: 0.55rem 0.9rem;
+    font-size: 0.85rem;
+    color: var(--gold-light);
+    cursor: pointer;
+    text-align: left;
+    transition: background 0.18s, border-color 0.18s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .quiz-option:hover { background: rgba(181,144,58,0.12); border-color: var(--gold); }
+  .quiz-option.correct { background: rgba(46,125,82,0.25); border-color: #2e7d52; color: #6fcf97; }
+  .quiz-option.wrong   { background: rgba(192,57,43,0.2);  border-color: #c0392b; color: #eb5757; }
+  .quiz-feedback { font-size: 0.8rem; margin-top: 0.5rem; padding: 0.5rem 0.8rem; border-radius: 5px; display: none; }
+  .quiz-feedback.show { display: block; }
+  .quiz-feedback.ok { background: rgba(46,125,82,0.2); color: #6fcf97; }
+  .quiz-feedback.no { background: rgba(192,57,43,0.15); color: #eb5757; }
+  #quiz-score { text-align: center; margin-top: 1.2rem; font-size: 0.9rem; color: var(--gold-light); display: none; }
+  #quiz-score strong { font-size: 1.3rem; color: var(--gold); }
+
+  .tip-box {
+    background: var(--gold-pale);
+    border: 1px solid var(--gold-light);
+    border-radius: 9px;
+    padding: 1rem 1.2rem;
+    margin-top: 1.5rem;
+    font-size: 0.88rem;
+    color: var(--ink-mid);
+  }
+  .tip-box strong { color: var(--gold); }
+
+  @media print {
+    body { background: #fff; font-size: 12pt; color: #000; }
+    header { background: #1c1a15 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; padding: 1.2rem; }
+    .container { padding: 0; max-width: 100%; }
+    .chapter, .vocab-card, .sentence-block, .phrase-card { break-inside: avoid; box-shadow: none; }
+    .quiz-section { break-inside: avoid; background: #f5f5f5 !important; color: #000 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .quiz-option { border: 1px solid #999; color: #333 !important; }
+    .sentence-zh { display: block !important; }
+    .toggle-icon { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-label">英文學習筆記 · Financial English</div>
+  <h1>Middle East Luxury Market</h1>
+  <p>中東奢侈品市場 ｜ 影片字幕學習筆記</p>
+</header>
+
+<div class="container">
+
+  <div class="section-title"><span>📄</span> 逐字稿（重點標色）</div>
+
+  <div class="chapter">
+    <div class="chapter-label">Chapter 1</div>
+    <h3>Middle East Luxury Market</h3>
+    <p>The Middle East was the fastest growing <span class="kw-gold">luxury</span> market in the world last year, which is why <span class="kw-blue">investors</span> are now <span class="kw-blue">concerned</span> about the luxury stocks. So if you look at LVMH Hermes carrying Richemont, the big luxury stocks have lost nearly $100 billion in value just over the past month since the start of the Iraq war. Now the Middle East itself,</p>
+  </div>
+
+  <div class="chapter">
+    <div class="chapter-label">Chapter 2</div>
+    <h3>Growing Market</h3>
+    <p>it's not a huge market. It <span class="kw-green">accounts for</span> only about 6% of global luxury sales. So that's about $20 billion a year. But the Middle East is hugely important for growth. So last year the global luxury economy was basically flat. The Middle East grew between 6 and 8%. And Dubai especially has become a <span class="kw-red">juggernaut</span> for luxury spending. The <span class="kw-gold">millionaire</span> population in Dubai has more than doubled over the past <span class="kw-blue">decade</span> to over 81,000. In fact, just last year, nearly 10,000 millionaires moved to Dubai and they like to spend money. So these are millionaires from China, India, Russia and the Dubai Mall is now home to many of the top <span class="kw-green">grossing</span> stores in the world. For many of the luxury brands, in fact, the largest Rolls-Royce dealer in the world is in Dubai.</p>
+  </div>
+
+  <div class="chapter">
+    <div class="chapter-label">Chapter 3</div>
+    <h3>Scenarios</h3>
+    <p>Now, the <span class="kw-green">bull case scenario</span> is that this process in the Middle East is <span class="kw-blue">resolved</span> soon. Dubai resumes its growth and the <span class="kw-gold">trajectory</span> is even better than before and oil prices come down. The <span class="kw-red">bear case</span> is that higher oil prices and a lack of <span class="kw-blue">tourism</span> in places of Dubai hurts the industry for longer. So the Middle East could become key to the luxury industry this year, both in terms of local <span class="kw-blue">demand</span> as well as oil prices around the world. We'll see whether the Middle East can <span class="kw-green">recover</span>, can help luxury companies and investors.</p>
+  </div>
+
+  <div class="tip-box">
+    <strong>🎨 顏色說明：</strong>&nbsp;
+    <span class="kw-gold">金色</span> = 核心主題詞 &nbsp;｜&nbsp;
+    <span class="kw-blue">藍色</span> = 重要動詞／形容詞 &nbsp;｜&nbsp;
+    <span class="kw-green">綠色</span> = 財經片語 &nbsp;｜&nbsp;
+    <span class="kw-red">紅色</span> = 強力名詞
+  </div>
+
+  <div class="section-title"><span>📌</span> 重點單字表（中英對照）</div>
+  <div class="vocab-grid">
+
+    <div class="vocab-card">
+      <div class="vocab-left"><span class="vocab-word">luxury</span><span class="vocab-pos">adj. / n.</span></div>
+      <div class="vocab-en">Something very expensive and comfortable that is not necessary but gives great pleasure</div>
+      <div class="vocab-zh">奢侈品；豪華的</div>
+    </div>
+
+    <div class="vocab-card">
+      <div class="vocab-left"><span class="vocab-word">investor</span><span class="vocab-pos">n.</span></div>
+      <div class="vocab-en">A person who puts money into something in order to make a profit</div>
+      <div class="vocab-zh">投資者</div>
+    </div>
+
+    <div class="vocab-card">
+      <div class="vocab-left"><span class="vocab-word">concerned</span><span class="vocab-pos">adj.</span></div>
+      <div class="vocab-en">Worried or troubled about something</div>
+      <div class="vocab-zh">擔憂的；關注的</div>
+    </div>
+
+    <div class="vocab-card">
+      <div class="vocab-left"><span class="vocab-word">accounts for</span><span class="vocab-pos">phrase</span></div>
+      <div class="vocab-en">Makes up or represents a particular amount or part of something</div>
+      <div class="vocab-zh">佔（某比例）；代表</div>
+    </div>
+
+    <div class="vocab-card">
+      <div class="vocab-left"><span class="vocab-word">juggernaut</span><span class="vocab-pos">n.</span></div>
+      <div class="vocab-en">A very large, powerful force or institution that cannot be stopped</div>
+      <div class="vocab-zh">龐然大物；無法阻擋的力量</div>
+    </div>
+
+    <div class="vocab-card">
+      <div class="vocab-left"><span class="vocab-word">decade</span><span class="vocab-pos">n.</span></div>
+      <div class="vocab-en">A period of ten years</div>
+      <div class="vocab-zh">十年</div>
+    </div>
+
+    <div class="vocab-card">
+      <div class="vocab-left"><span class="vocab-word">grossing</span><span class="vocab-pos">adj.</span></div>
+      <div class="vocab-en">Earning a total amount of money before costs are taken out</div>
+      <div class="vocab-zh">（總）收益的；毛利的</div>
+    </div>
+
+    <div class="vocab-card">
+      <div class="vocab-left"><span class="vocab-word">bull case</span><span class="vocab-pos">n.</span></div>
+      <div class="vocab-en">An optimistic scenario where things are expected to improve or go up</div>
+      <div class="vocab-zh">樂觀情境；看漲預期（🐂 牛市思維）</div>
+    </div>
+
+    <div class="vocab-card">
+      <div class="vocab-left"><span class="vocab-word">bear case</span><span class="vocab-pos">n.</span></div>
+      <div class="vocab-en">A pessimistic scenario where things are expected to get worse</div>
+      <div class="vocab-zh">悲觀情境；看跌預期（🐻 熊市思維）</div>
+    </div>
+
+    <div class="vocab-card">
+      <div class="vocab-left"><span class="vocab-word">trajectory</span><span class="vocab-pos">n.</span></div>
+      <div class="vocab-en">The path or direction something takes as it develops over time</div>
+      <div class="vocab-zh">軌跡；發展走向</div>
+    </div>
+
+    <div class="vocab-card">
+      <div class="vocab-left"><span class="vocab-word">resolved</span><span class="vocab-pos">adj.</span></div>
+      <div class="vocab-en">Successfully dealt with or brought to a satisfactory conclusion</div>
+      <div class="vocab-zh">已解決的；處理完畢的</div>
+    </div>
+
+    <div class="vocab-card">
+      <div class="vocab-left"><span class="vocab-word">demand</span><span class="vocab-pos">n.</span></div>
+      <div class="vocab-en">The desire of consumers to purchase goods or services</div>
+      <div class="vocab-zh">需求；需求量</div>
+    </div>
+
+    <div class="vocab-card">
+      <div class="vocab-left"><span class="vocab-word">recover</span><span class="vocab-pos">v.</span></div>
+      <div class="vocab-en">To return to a normal or better condition after difficulty</div>
+      <div class="vocab-zh">復甦；恢復</div>
+    </div>
+
+  </div>
+
+  <div class="section-title"><span>💼</span> 進階對話單字</div>
+  <div class="vocab-grid">
+
+    <div class="vocab-card">
+      <div class="vocab-left"><span class="vocab-word">crushed</span><span class="vocab-pos">v./adj.</span></div>
+      <div class="vocab-en">Severely defeated or badly damaged in value</div>
+      <div class="vocab-zh">（股價）慘跌；被打爆</div>
+    </div>
+
+    <div class="vocab-card">
+      <div class="vocab-left"><span class="vocab-word">headwinds</span><span class="vocab-pos">n.</span></div>
+      <div class="vocab-en">Conditions that make progress or success more difficult</div>
+      <div class="vocab-zh">逆風；不利因素</div>
+    </div>
+
+    <div class="vocab-card">
+      <div class="vocab-left"><span class="vocab-word">stabilize</span><span class="vocab-pos">v.</span></div>
+      <div class="vocab-en">To become steady and stop changing dramatically</div>
+      <div class="vocab-zh">穩定；趨於穩定</div>
+    </div>
+
+    <div class="vocab-card">
+      <div class="vocab-left"><span class="vocab-word">conglomerate</span><span class="vocab-pos">n.</span></div>
+      <div class="vocab-en">A large corporation made up of many different companies</div>
+      <div class="vocab-zh">集團企業；跨國大型集團</div>
+    </div>
+
+    <div class="vocab-card">
+      <div class="vocab-left"><span class="vocab-word">valuation</span><span class="vocab-pos">n.</span></div>
+      <div class="vocab-en">The estimated financial worth of a company or asset</div>
+      <div class="vocab-zh">估值；市值評估</div>
+    </div>
+
+    <div class="vocab-card">
+      <div class="vocab-left"><span class="vocab-word">geopolitical</span><span class="vocab-pos">adj.</span></div>
+      <div class="vocab-en">Relating to how geography and politics affect each other globally</div>
+      <div class="vocab-zh">地緣政治的</div>
+    </div>
+
+    <div class="vocab-card">
+      <div class="vocab-left"><span class="vocab-word">high-net-worth</span><span class="vocab-pos">adj.</span></div>
+      <div class="vocab-en">Describing a person who owns a large amount of wealth or assets</div>
+      <div class="vocab-zh">高淨值（富裕人士）</div>
+    </div>
+
+    <div class="vocab-card">
+      <div class="vocab-left"><span class="vocab-word">escalating</span><span class="vocab-pos">adj.</span></div>
+      <div class="vocab-en">Increasing rapidly in intensity or seriousness</div>
+      <div class="vocab-zh">快速升級的；持續加劇的</div>
+    </div>
+
+  </div>
+
+  <div class="section-title"><span>💬</span> 例句練習（點開看翻譯）</div>
+  <p class="hint">👆 點擊每個句子，查看中文翻譯</p>
+
+  <div style="margin-bottom:0.5rem;font-size:0.78rem;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink-soft);">🗣️ 輕鬆聊天 · Casual</div>
+
+  <div class="sentence-block" onclick="toggleSentence(this)">
+    <div class="sentence-en">
+      <span>Dude, luxury stocks got absolutely <strong>crushed</strong> lately. LVMH and Hermes are down like crazy.</span>
+      <div class="toggle-icon">▾</div>
+    </div>
+    <div class="sentence-zh">兄弟，奢侈品股最近被打爆了，LVMH 跟 Hermes 跌超慘。</div>
+  </div>
+
+  <div class="sentence-block" onclick="toggleSentence(this)">
+    <div class="sentence-en">
+      <span>Have you seen what's happening with luxury stocks? They've lost like $100 billion in just a month. That's insane.</span>
+      <div class="toggle-icon">▾</div>
+    </div>
+    <div class="sentence-zh">你有看到奢侈品股在幹嘛嗎？一個月就蒸發了1000億，瘋了吧。</div>
+  </div>
+
+  <div class="sentence-block" onclick="toggleSentence(this)">
+    <div class="sentence-en">
+      <span>I'm kinda worried about my luxury stock <strong>picks</strong>. The Middle East situation is <strong>messing</strong> everything up.</span>
+      <div class="toggle-icon">▾</div>
+    </div>
+    <div class="sentence-zh">我有點擔心我買的奢侈品股，中東的情況把一切都搞砸了。</div>
+  </div>
+
+  <div style="margin:1rem 0 0.5rem;font-size:0.78rem;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink-soft);">💼 微正式場合 · Semi-formal</div>
+
+  <div class="sentence-block" onclick="toggleSentence(this)">
+    <div class="sentence-en">
+      <span>Given the current situation in the Middle East, I think luxury stocks are facing some serious <strong>headwinds</strong> right now.</span>
+      <div class="toggle-icon">▾</div>
+    </div>
+    <div class="sentence-zh">考量到中東目前局勢，我認為奢侈品股現在面臨相當大的阻力。</div>
+  </div>
+
+  <div class="sentence-block" onclick="toggleSentence(this)">
+    <div class="sentence-en">
+      <span>The <strong>bull case</strong> is that things <strong>stabilize</strong> soon and Dubai keeps attracting wealthy buyers. But the <strong>bear case</strong> looks pretty risky to me.</span>
+      <div class="toggle-icon">▾</div>
+    </div>
+    <div class="sentence-zh">樂觀情況是局勢快速穩定，杜拜繼續吸引富裕買家；但悲觀情況在我看來風險還是挺高的。</div>
+  </div>
+
+  <div style="margin:1rem 0 0.5rem;font-size:0.78rem;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink-soft);">📺 正式媒體 · Formal</div>
+
+  <div class="sentence-block" onclick="toggleSentence(this)">
+    <div class="sentence-en">
+      <span>Major luxury <strong>conglomerates</strong> such as LVMH and Richemont have experienced significant <strong>valuation</strong> losses amid <strong>escalating geopolitical</strong> tensions in the Middle East.</span>
+      <div class="toggle-icon">▾</div>
+    </div>
+    <div class="sentence-zh">LVMH、Richemont等大型奢侈品集團，在中東地緣政治緊張加劇的情況下，市值出現大幅縮水。</div>
+  </div>
+
+  <div class="sentence-block" onclick="toggleSentence(this)">
+    <div class="sentence-en">
+      <span>The long-term growth <strong>trajectory</strong> of the Middle East luxury market remains a critical factor for global luxury investors, particularly given Dubai's expanding <strong>high-net-worth</strong> population.</span>
+      <div class="toggle-icon">▾</div>
+    </div>
+    <div class="sentence-zh">中東奢侈品市場的長期成長軌跡，對全球奢侈品投資者來說仍是關鍵變數，尤其是杜拜高淨值人口持續擴增的背景下。</div>
+  </div>
+
+  <div class="quiz-section">
+    <div class="section-title"><span>✏️</span> 複習測驗</div>
+
+    <div class="quiz-q" id="q1">
+      <p>1. "The Middle East <u>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u> about 6% of global luxury sales."<br>選出正確填空：</p>
+      <div class="quiz-options">
+        <button class="quiz-option" onclick="answer(this,'q1',false,'❌ 這個詞意思是「佔據、接管」，語意不同')">takes over</button>
+        <button class="quiz-option" onclick="answer(this,'q1',true,'✅ 正確！accounts for = 佔某比例，是財經英文常用表達')">accounts for</button>
+        <button class="quiz-option" onclick="answer(this,'q1',false,'❌ amounts to 可以，但語境中最自然的搭配是 accounts for')">amounts to</button>
+        <button class="quiz-option" onclick="answer(this,'q1',false,'❌ stands for 的意思是「代表、象徵」，不是這個用法')">stands for</button>
+      </div>
+      <div class="quiz-feedback" id="q1-fb"></div>
+    </div>
+
+    <div class="quiz-q" id="q2">
+      <p>2. 下列哪個是 "bull case scenario" 的正確解釋？</p>
+      <div class="quiz-options">
+        <button class="quiz-option" onclick="answer(this,'q2',false,'❌ 那是 bear case（熊市／悲觀情境）')">悲觀預期，市場下跌的情境</button>
+        <button class="quiz-option" onclick="answer(this,'q2',true,'✅ 正確！Bull = 牛 = 看漲，代表樂觀預期市場上升')">樂觀預期，市場上漲的情境</button>
+        <button class="quiz-option" onclick="answer(this,'q2',false,'❌ Neutral 是中性情境，不是 bull case')">中立預期，市場持平的情境</button>
+        <button class="quiz-option" onclick="answer(this,'q2',false,'❌ 這跟農業沒有關係，是金融術語')">與農業牛隻相關的市場預測</button>
+      </div>
+      <div class="quiz-feedback" id="q2-fb"></div>
+    </div>
+
+    <div class="quiz-q" id="q3">
+      <p>3. "The luxury stocks got absolutely <u>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u>." 表達股票跌很慘，應填：</p>
+      <div class="quiz-options">
+        <button class="quiz-option" onclick="answer(this,'q3',false,'❌ stabilized = 穩定，與句意相反')">stabilized</button>
+        <button class="quiz-option" onclick="answer(this,'q3',false,'❌ recovered = 恢復，也是正面的')">recovered</button>
+        <button class="quiz-option" onclick="answer(this,'q3',true,'✅ 正確！crushed 在口語中表示股價被「打爆」、暴跌')">crushed</button>
+        <button class="quiz-option" onclick="answer(this,'q3',false,'❌ resolved = 解決，不適用於股票走勢')">resolved</button>
+      </div>
+      <div class="quiz-feedback" id="q3-fb"></div>
+    </div>
+
+    <div class="quiz-q" id="q4">
+      <p>4. "Dubai has become a <u>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u> for luxury spending." 空格填什麼最符合「無法阻擋的消費引擎」？</p>
+      <div class="quiz-options">
+        <button class="quiz-option" onclick="answer(this,'q4',false,'❌ conglomerate 是企業集團，不形容城市消費力')">conglomerate</button>
+        <button class="quiz-option" onclick="answer(this,'q4',false,'❌ trajectory 是軌跡，是名詞但不描述力量')">trajectory</button>
+        <button class="quiz-option" onclick="answer(this,'q4',false,'❌ valuation 是估值，用於公司，不用於城市')">valuation</button>
+        <button class="quiz-option" onclick="answer(this,'q4',true,'✅ 正確！juggernaut 形容無法阻擋的巨大力量，完美形容杜拜的消費能量')">juggernaut</button>
+      </div>
+      <div class="quiz-feedback" id="q4-fb"></div>
+    </div>
+
+    <div class="quiz-q" id="q5">
+      <p>5. "Higher oil prices and lack of tourism represent serious <u>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u> for the luxury industry."</p>
+      <div class="quiz-options">
+        <button class="quiz-option" onclick="answer(this,'q5',false,'❌ tailwinds 是順風（有利因素），語意相反')">tailwinds</button>
+        <button class="quiz-option" onclick="answer(this,'q5',true,'✅ 正確！headwinds = 逆風，比喻讓成長困難的不利環境')">headwinds</button>
+        <button class="quiz-option" onclick="answer(this,'q5',false,'❌ demands 是需求，不描述不利因素')">demands</button>
+        <button class="quiz-option" onclick="answer(this,'q5',false,'❌ escalations 是升級，不是最精準的表達')">escalations</button>
+      </div>
+      <div class="quiz-feedback" id="q5-fb"></div>
+    </div>
+
+    <div id="quiz-score"></div>
+  </div>
+
+</div>
+
+<script>
+  function toggleSentence(el) { el.classList.toggle('open'); }
+
+  const answers = {};
+  const total = 5;
+
+  function answer(btn, qId, correct, feedback) {
+    if (answers[qId] !== undefined) return;
+    answers[qId] = correct;
+    const opts = btn.closest('.quiz-options').querySelectorAll('.quiz-option');
+    opts.forEach(o => o.disabled = true);
+    btn.classList.add(correct ? 'correct' : 'wrong');
+    const fb = document.getElementById(qId + '-fb');
+    fb.textContent = feedback;
+    fb.className = 'quiz-feedback show ' + (correct ? 'ok' : 'no');
+    if (Object.keys(answers).length === total) {
+      const score = Object.values(answers).filter(Boolean).length;
+      const el = document.getElementById('quiz-score');
+      el.innerHTML = `🎉 測驗完成！答對 <strong>${score} / ${total}</strong> 題 ${score >= 4 ? '🏆 優秀！' : score >= 3 ? '👍 不錯！' : '📖 再複習一次吧！'}`;
+      el.style.display = 'block';
+    }
+  }
+</script>
+
+</body>
+</html>
